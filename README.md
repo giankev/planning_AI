@@ -1,0 +1,62 @@
+# Artificial Intelligence homework · Task 2
+
+Maze navigation for the MSc in Artificial Intelligence and Robotics at Sapienza University of Rome. The AI-only implementation uses symbolic action execution as approved by the instructor. Task 1 and the academic report are separate work.
+
+## Run on Ubuntu
+
+From the repository root, activate the existing environment. For a fresh checkout first run `python3 -m venv .venv`. The measured run used Python 3.10.12.
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+Generate individual examples with JSON plans and figures. Omit `--json` to print the result. Offline algorithms are `ucs`, `greedy` and `astar`. Execution uses A*. Use `--budget` to override the attempt limit and `--execution-seed` to override the online random stream.
+
+```bash
+python -m task2_maze.main offline --height 25 --width 25 --seed 1 --algorithm astar --json /tmp/plan.json --figure /tmp/plan.png
+python -m task2_maze.main online --height 12 --width 16 --seed 1 --failure 0.3 --json /tmp/known.json --figure /tmp/known.png
+python -m task2_maze.main unknown --height 12 --width 16 --seed 1 --json /tmp/unknown.json --figure /tmp/unknown.png
+```
+
+Offline JSON contains a plan with actions, states, cost, expansions, runtime in seconds and status. Execution JSON includes the initial plan, attempted actions, observed trajectory (including repeated positions), movements, replans and termination reason. The unknown example also records the final knowledge map and the comparison with full knowledge. Its initial plan may cross walls that have yet to be sensed.
+
+## Reproduce the three experiments
+
+```bash
+python -m task2_maze.experiments --smoke --output /tmp/task2-check
+python -m task2_maze.experiments
+```
+
+Smoke mode uses two instances per size under a separate `smoke/` directory. The full command replaces generated outputs in [results/task2](results/task2). To keep the measured run intact add `--output /tmp/task2-replay`. Timings vary with machine load. The [environment record](results/task2/data/environment.json) gives the measured versions, hardware, limits and exact seeds. For matching package versions on Python 3.10 use `python -m pip install numpy==2.2.6 pandas==2.3.3 matplotlib==3.10.9 pytest==9.2.0`.
+
+| Experiment | Configurations | Measurements | Plot |
+|---|---|---|---|
+| Offline | 9×9, 25×25, 50×50, 100×100 × three algorithms | [Raw](results/task2/data/search_raw.csv) · [Means](results/task2/data/search_summary.csv) | [Search](results/task2/figures/search.png) |
+| Known | 8×8, 12×16 × stall probabilities 0, 0.1, 0.3 | [Raw](results/task2/data/online_raw.csv) · [Means](results/task2/data/online_summary.csv) | [Execution](results/task2/figures/online.png) |
+| Unknown | 8×8, 12×16 paired with full knowledge | [Raw](results/task2/data/unknown_raw.csv) · [Means](results/task2/data/unknown_summary.csv) | [Distances](results/task2/figures/unknown.png) |
+
+[Example trajectories](results/task2/figures/trajectories.png) show the route footprint. Repeated traversals overlap. [Execution records](results/task2/data/executions.json) preserve every attempt in order. See [the progress log](TASK2_PROGRESS.md) for findings and checks.
+
+## Model and implementation
+
+**Generator.** Coordinates are zero-based (row, column). Dimensions include a wall border and must both be at least five. Start is (1, 1) and goal is (height − 2, width − 2). In `maze.py`, rooms are two cells apart, with one randomly selected gap widened to three on each even axis. Iterative randomized DFS carves a spanning tree on this rectangular room graph. Removing the start corner leaves the room graph connected, so the first DFS child visits all other rooms and the root has only one tree edge. Opening the other root edge creates a cycle and a second simple start–goal route through the remaining tree. Open a further 18% of the remaining unused edges, rounded to the nearest integer. Sorting candidates before random sampling makes the seed reproducible. Tests independently flood-fill after removing the start.
+
+**State space.** Following Chapters 3 and 4, states are free cells (0), walls (1) are excluded, the initial state is start and the goal test is equality with goal. A legal action n, s, e or w moves one cell in that direction to a free neighbor at unit cost. Thus g is the move count. In `search.py`, UCS orders by g, Greedy by h and A* by g + h. A heap insertion counter gives FIFO ties with successors generated in n, s, e, w order. Greedy retains the first discovery. UCS and A* replace frontier entries for cheaper paths and skip stale entries. The goal is tested when popped. Only states whose successors are examined count as expanded. Parent links recover the solution. A separate validator checks endpoints, cost, bounds, walls and action deltas on the supplied planning map.
+
+**Optimality.** Let h(r,c) = |r − goal_row| + |c − goal_col|. Each move changes one coordinate by one, so at least h moves are required even without walls. Adding walls cannot shorten the path. This proves admissibility. For neighbors u,v the difference in h has magnitude one, giving h(u) ≤ 1 + h(v), and h(goal) = 0. Hence h is consistent and A* can close a state on its first valid pop. UCS is the zero-heuristic case. Both are optimal here. Greedy ignores accumulated cost and has no such guarantee.
+
+**Execution.** In `executive.py` the planner and symbolic environment communicate through callbacks. In known mazes each attempted action independently stalls with probability p. After each attempt the Executive compares the observation with the predicted successor. A discrepancy triggers A* from the observed position if execution can continue. Stop on reaching the goal, an unavailable plan or exhaustion of 4 × height × width attempts. The budget permits retries and detours without depending on hidden walls. Replans count actual replacement searches, excluding the initial plan.
+
+**Unknown maze.** Following Chapter 6, the agent interleaves sensing, planning and action. Its private map starts at −1 everywhere. It marks its position free and observes only in-bounds cardinal neighbors at the start and after each move. Unknown cells are optimistically traversable. A new wall anywhere on the remaining route forces replanning. Other discoveries leave the plan intact. Movement is deterministic. The evaluator computes the full-map A* cost separately after navigation.
+
+## Measurement conventions
+
+- Take the first 30 distinct grids per size in ascending seed order from zero. Compare algorithms on the same grid, rotating their order by instance index. Online runs share the same grids and use a separate execution seed of 10000 + maze seed, reused across probabilities for paired randomness.
+- Linux experiment 1 uses a 5-second real-time interval timer per search call including validation and a 512 MiB soft virtual address space cap for the entire search process via RLIMIT_AS. These bounds allow ample headroom for 10,000 cells while limiting runaway searches. Data and plotting libraries load after restoring the limits. Timeouts and memory errors have dedicated statuses.
+- Each algorithm runs once per maze. Wall time uses perf_counter from frontier initialization through reconstruction, excluding validation, generation, plotting and file I/O. Offline CSV times are milliseconds. Small timing differences can reflect scheduling noise.
+- Success rates and failure counts cover all trials. Metric means use successes only. Online overhead is attempts minus initial plan length. Unknown distance counts movements and the mean ratio averages individual distance/optimal values. Failed trials retain their reason and have no overhead or ratio.
+- The corner endpoints, DFS layout distribution and stall-only model limit generalization. These tests describe symbolic navigation. They make no claims about physical control.
+
+The course homework (pp. 4–5, 10–11, 19–20) and Chapters 3, 4 and 6 are in `references/`. GenAI contributions for later acknowledgement are recorded in the progress log.
