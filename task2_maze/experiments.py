@@ -43,11 +43,11 @@ def search_limits():
         resource.setrlimit(resource.RLIMIT_AS, old)
 
 
-def limited_search(grid, start, goal, algorithm):
+def limited_search(grid, start, goal, algorithm, tie_break="fifo"):
     begin = perf_counter()
     signal.setitimer(signal.ITIMER_REAL, TIME_LIMIT)
     try:
-        return search(grid, start, goal, algorithm)
+        return search(grid, start, goal, algorithm, tie_break)
     except (TimeoutError, MemoryError) as error:
         status = "timeout" if isinstance(error, TimeoutError) else "memory_limit"
         return Plan(status, [], [], None, None, perf_counter() - begin)

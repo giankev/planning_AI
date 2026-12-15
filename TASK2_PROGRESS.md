@@ -41,3 +41,11 @@ Repeated the smoke batch in /tmp/task2-check and all three full experiments with
 ## GenAI acknowledgement notes
 
 OpenAI Codex read the supplied specification and course material, designed and wrote the Task 2 Python implementation, tests, experiment runner, visualizations and documentation, executed and debugged the experiments, and summarized measured findings. It also checked the outputs through independent algorithms and replay. The project owner supplied the task scope, instructor clarification, requirements and reference materials. The course requires acknowledgement of GenAI use in the eventual submission.
+
+## Supplementary A* tie-breaking study
+
+Ran `.venv/bin/python -m task2_maze.tie_breaking`. Codex extended the shared heap, wrote the paired runner and tests, generated figures and audited the CSVs. Higher-g uses −g only for equal f. Consistent Manhattan distance and minimum-f goal removal preserve optimality under both rules. FIFO remains default.
+
+- Compared every seed, grid and endpoint with the original generator and deduplication code extracted from commit a5b77fc. All 120 matched. Verified alternating order (15 first runs each per size), archived FIFO expansion counts, cost equality with UCS, and all paired percentages. Original results remained unchanged. Used the original 5 s and 512 MiB limits with tracing off.
+- All 240 searches solved. Mean paired reductions were 32.28%, 22.74%, 18.74% and 17.22% in increasing size order. Higher-g expanded fewer/equal/more states on 112/8/0 pairs. It took longer on 28 pairs. Single timings are noisy and the sample cannot establish universal superiority. The separately traced 25×25 seed 0 was chosen before measurement. Both solutions cost 48 with 179 FIFO versus 116 Higher-g expansions.
+- Reviewed all three PNGs and both CSVs under results/task2/tie_breaking. The initial primary-priority test accidentally allowed a shorter route to the intended high-f state. Corrected the fixture to expose a deeper f=8 candidate against f=6. Final `.venv/bin/python -m pytest -q` passed 70 tests in 1.10 s, including the existing execution suite. No outstanding issues.

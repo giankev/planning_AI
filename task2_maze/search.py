@@ -41,10 +41,14 @@ def validate_plan(grid: Grid, start: Cell, goal: Cell, plan: Plan):
                 raise ValueError("Invalid transition")
 
 
-def search(grid: Grid, start: Cell, goal: Cell, algorithm="astar") -> Plan:
+def search(grid: Grid, start: Cell, goal: Cell, algorithm="astar", tie_break="fifo",
+           *, trace: list[Cell] | None = None) -> Plan:
     """Only walls block motion, so unknown cells are optimistically free."""
     if algorithm not in ALGORITHMS:
         raise ValueError(f"Unknown algorithm {algorithm}")
+    if tie_break not in ("fifo", "higher_g"):
+        raise ValueError(f"Unknown tie break {tie_break}")
+    higher_g = algorithm == "astar" and tie_break == "higher_g"
     height, width = len(grid), len(grid[0])
     for r, c in (start, goal):
         if not (0 <= r < height and 0 <= c < width) or grid[r][c] == WALL:
@@ -58,12 +62,12 @@ def search(grid: Grid, start: Cell, goal: Cell, algorithm="astar") -> Plan:
 
     begin = perf_counter()
     order = count()
-    frontier = [(priority(start, 0), next(order), 0, start)]
+    frontier = [(priority(start, 0), 0, next(order), 0, start)]
     best = {start: 0}
     explored = set()
     parent = {}
     while frontier:
-        _, _, g, cell = heappop(frontier)
+        _, _, _, g, cell = heappop(frontier)
         if g != best[cell] or cell in explored:
             continue
         if cell == goal:
@@ -79,6 +83,8 @@ def search(grid: Grid, start: Cell, goal: Cell, algorithm="astar") -> Plan:
             return plan
 
         explored.add(cell)
+        if trace is not None:
+            trace.append(cell)
         for action, child in neighbors(cell, height, width):
             r, c = child
             if grid[r][c] == WALL or child in explored:
@@ -87,6 +93,7 @@ def search(grid: Grid, start: Cell, goal: Cell, algorithm="astar") -> Plan:
                 continue
             best[child] = g + 1
             parent[child] = cell, action
-            heappush(frontier, (priority(child, g + 1), next(order), g + 1, child))
+            secondary = -(g + 1) if higher_g else 0
+            heappush(frontier, (priority(child, g + 1), secondary, next(order), g + 1, child))
 
     return Plan("unreachable", [], [], None, len(explored), perf_counter() - begin)

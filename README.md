@@ -60,3 +60,22 @@ Smoke mode uses two instances per size under a separate `smoke/` directory. The 
 - The corner endpoints, DFS layout distribution and stall-only model limit generalization. These tests describe symbolic navigation. They make no claims about physical control.
 
 The course homework (pp. 4–5, 10–11, 19–20) and Chapters 3, 4 and 6 are in `references/`. GenAI contributions for later acknowledgement are recorded in the progress log.
+
+## Supplementary A* tie-breaking experiment
+
+Run `.venv/bin/python -m task2_maze.tie_breaking` from the repository root with the archived offline CSV in place. This writes only to [tie_breaking](results/task2/tie_breaking/). The three main experiments retain FIFO.
+
+The default `tie_break="fifo"` uses (f, 0, insertion order). For A*, `tie_break="higher_g"` uses (f, −g, insertion order), preferring smaller remaining Manhattan distance at equal f. Both pop minimum f first. Consistency makes f nondecreasing along paths, so a cheaper solution would still have a frontier prefix with f below the popped goal's cost. Neither tie rule can skip that prefix. Higher-g can reach the goal earlier among equal-f states while preserving optimality.
+
+Each size uses the same 30 distinct offline grids. The first strategy alternates by maze. Both use the offline timer and resource limits without tracing. All 240 searches solved and matched archived UCS costs.
+
+| Maze | Mean cost | Mean expanded FIFO / Higher-g | Mean ms FIFO / Higher-g | Mean paired reduction | Fewer / equal / more |
+|---|---:|---:|---:|---:|---:|
+| 9×9 | 12.27 | 25.80 / 17.03 | 0.146 / 0.106 | 32.28% | 23 / 7 / 0 |
+| 25×25 | 48.80 | 172.13 / 135.50 | 0.657 / 0.561 | 22.74% | 29 / 1 / 0 |
+| 50×50 | 106.47 | 662.80 / 551.70 | 3.035 / 2.604 | 18.74% | 30 / 0 / 0 |
+| 100×100 | 217.13 | 2905.10 / 2484.20 | 12.777 / 11.901 | 17.22% | 30 / 0 / 0 |
+
+[Raw CSV](results/task2/tie_breaking/raw.csv) repeats the pair's 100 × (FIFO − Higher-g) / FIFO expansion reduction on both rows. [Summary CSV](results/task2/tie_breaking/summary.csv) reports sample SDs and counts each pair once per size for the shared comparison columns. Higher-g was slower on 28 of 120 pairs despite lower mean times. One timing per strategy per maze is sensitive to system load. Results are specific to this sample and generator.
+
+[Expansion means and SDs](results/task2/tie_breaking/expansions.png) · [Paired reductions](results/task2/tie_breaking/reductions.png) · [Preselected 25×25 seed 0, traced separately](results/task2/tie_breaking/example.png)

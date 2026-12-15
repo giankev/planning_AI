@@ -84,3 +84,49 @@ def test_all_small_obstacle_patterns():
                 assert result.cost >= optimal
             else:
                 assert result.cost == optimal
+
+
+def test_open_grid_ties():
+    maze = ([[0]*4 for _ in range(3)], (0, 0), (2, 3))
+    default, fifo, higher = [], [], []
+    search(*maze, trace=default)
+    a = search(*maze, tie_break="fifo", trace=fifo)
+    b = search(*maze, tie_break="higher_g", trace=higher)
+    assert default == fifo
+    assert fifo[:3] == [(0, 0), (1, 0), (0, 1)]
+    assert higher == [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)]
+    assert a.expanded == len(fifo) == 11
+    assert b.expanded == len(higher) == a.cost == b.cost == 5
+
+
+def test_primary_f_before_higher_g():
+    # After (2, 1), moving south to (3, 1) gives g=4, f=8.
+    # The east branch (0, 1) with g=1, f=6 must still be next.
+    grid = [[0]*5 for _ in range(4)]
+    grid[1][1] = 1
+    grid[2][2] = 1
+    trace = []
+    search(grid, (0, 0), (2, 4), tie_break="higher_g", trace=trace)
+    assert trace[:4] == [(0, 0), (1, 0), (2, 0), (2, 1)]
+    assert trace[4] == (0, 1)
+
+
+@pytest.mark.parametrize("size", [9, 25, 50, 100])
+@pytest.mark.parametrize("strategy", ["fifo", "higher_g"])
+def test_tie_optimal_and_repeatable(size, strategy):
+    maze = gen_maze(size, size, 7)
+    first, second = [], []
+    a = search(*maze, tie_break=strategy, trace=first)
+    b = search(*maze, tie_break=strategy, trace=second)
+    assert a.cost == b.cost == bfs_distance(*maze)
+    assert first == second and a.states == b.states and a.actions == b.actions
+    assert a.expanded == len(set(first)) == len(first)
+
+
+@pytest.mark.parametrize("algorithm", ["ucs", "greedy"])
+def test_non_astar_unchanged(algorithm):
+    maze = gen_maze(25, 25, 0)
+    first, second = [], []
+    search(*maze, algorithm, trace=first)
+    search(*maze, algorithm, "higher_g", trace=second)
+    assert first == second
