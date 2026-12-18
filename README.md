@@ -1,6 +1,6 @@
-# Artificial Intelligence homework · Task 2
+# Artificial Intelligence homework
 
-Maze navigation for the MSc in Artificial Intelligence and Robotics at Sapienza University of Rome. The AI-only implementation uses symbolic action execution as approved by the instructor. Task 1 and the academic report are separate work.
+Sokoban and maze navigation for the MSc in Artificial Intelligence and Robotics at Sapienza University of Rome. Both use instructor-approved symbolic execution. The academic report is separate.
 
 ## Run on Ubuntu
 
@@ -11,6 +11,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pytest -q
 ```
+
+## Task 2 · Maze navigation
 
 Generate individual examples with JSON plans and figures. Omit `--json` to print the result. Offline algorithms are `ucs`, `greedy` and `astar`. Execution uses A*. Use `--budget` to override the attempt limit and `--execution-seed` to override the online random stream.
 
@@ -79,3 +81,38 @@ Each size uses the same 30 distinct offline grids. The first strategy alternates
 [Raw CSV](results/task2/tie_breaking/raw.csv) repeats the pair's 100 × (FIFO − Higher-g) / FIFO expansion reduction on both rows. [Summary CSV](results/task2/tie_breaking/summary.csv) reports sample SDs and counts each pair once per size for the shared comparison columns. Higher-g was slower on 28 of 120 pairs despite lower mean times. One timing per strategy per maze is sensitive to system load. Results are specific to this sample and generator.
 
 [Expansion means and SDs](results/task2/tie_breaking/expansions.png) · [Paired reductions](results/task2/tie_breaking/reductions.png) · [Preselected 25×25 seed 0, traced separately](results/task2/tie_breaking/example.png)
+
+## Task 1 · Sokoban
+
+Use Ubuntu with Python 3.10, the standard Linux `prlimit` command (util-linux) and the environment above. The planning dependencies in requirements.txt are Unified Planning 1.3.0 and up-fast-downward 1.0.0. The installed distribution includes Fast Downward 26.6 (7ea275526). The [environment record](results/task1/environment.json) lists versions. From the repository root run
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q task1_sokoban task2_maze
+python -m task1_sokoban.main generate /tmp/sk-demo --scenario 2 --boxes 2 --seed 0
+python -m task1_sokoban.main solve /tmp/sk-demo --model a --engine opt
+python -m task1_sokoban.main solve /tmp/sk-demo --model b --engine sat
+python -m task1_sokoban.main validate /tmp/sk-demo /tmp/sk-demo/b-sat.plan --model b
+python -m task1_sokoban.main execute /tmp/sk-demo --stochastic --seed 5200
+```
+
+Generate defaults to 5×5. Use `--height 10 --width 10` for medium puzzles and `--extra 2` for two additional reverse pushes. Select scenario 1 for one persistent box, 2 for multiple boxes removed at one delivery cell, or 3 for interchangeable boxes on multiple targets. Both models support both engines. Every solve runs the UP sequential validator and symbolic replay. Plan files contain one grounded action per line. The execution command defaults to deterministic pushes and accepts `--budget` in attempts. Its execution folder contains trace.json and one directory per planner call.
+
+To regenerate all three experiments and the reference checks, run the first command below. It replaces generated Task 1 measurements, including timings, so use a separate checkout to keep an archived run. The second command only regenerates figures from the saved data.
+
+```bash
+python -m task1_sokoban.main experiments
+python -m task1_sokoban.main figures
+```
+
+### Modeling and evidence
+
+[Model A](task1_sokoban/domains/domain_a.pddl) uses cardinal displacements. [Model B](task1_sokoban/domains/domain_b.pddl) requires facing the displacement direction and adds 90° turns. Both use typed STRIPS with implicit unit costs. Cells are numbered from zero in row-major order. Layout JSON stores the board, robot, orientation, indexed boxes and generation metadata. Each reverse step has a legal forward inverse, including restoring a box next to an empty removal target. Witnesses are replayed independently and excluded from PDDL. See [the verification record](TASK1_PROGRESS.md) for the construction proof, invariants, limits and GenAI contributions.
+
+The UP wrapper lacks the required overall resource and expansion interface. The runner invokes its bundled driver on the original PDDL with `--search 'astar(lmcut())'` for optimal progression and `--alias lama-first` for satisficing progression. Every call has a 10 s wall watchdog plus the driver's overall 10 s CPU budget and 1 GiB per-process address-space limit. Fast Downward may round the remaining phase CPU time down. Timing includes translation and search and excludes independent validation. Three concurrent workers handle separate instances. Machine load affects wall time and potentially coverage.
+
+- **Reference.** [The page 14 plans](results/task1/reference/) cost 11 and 20. Both also match an independent exhaustive test.
+- **Planning.** [100 layouts](results/task1/instances.csv) and [individual PDDL, plans and logs](results/task1/instances/) cover both sizes and five scenario/count groups. [Raw](results/task1/planning.csv) and [grouped](results/task1/planning_summary.csv) data preserve 399 solves and one B-opt timeout. Means and sample SDs use layouts solved by all four configurations. Moves denote walks, pushes include deliveries. [Coverage](results/task1/figures/coverage.png) · [Effort](results/task1/figures/effort.png) · [Cost](results/task1/figures/cost.png)
+- **Conversion.** [Raw](results/task1/conversion.csv) and [grouped](results/task1/conversion_summary.csv) data show 61 of 99 conversions stayed optimal. Removing turns projects any B solution to A. Inserting the fewest turns for a fixed A sequence gives a feasible B solution. Consequently the A optimum ≤ B optimum ≤ converted cost. The selected [counterexample](results/task1/instances/g10-s3-b3-02/) took 46 converted actions versus 38 directly. Other optimal A plans may have different turn counts. Relative gap divides excess actions by the B optimum. [Comparison](results/task1/figures/conversion.png)
+- **Execution.** [Raw](results/task1/execution.csv) and [grouped](results/task1/execution_summary.csv) results cover 30 matched layouts under each condition. [All traces](results/task1/execution/) retain complete states. Hidden light/heavy box risks are 0.1/0.3 per push. A stall changes nothing and triggers a new validated B plan from observation when budget remains. Both modes solved 30/30 under a four-times-area attempt limit. The 33 stochastic failures led to 33 replans. These findings concern recoverable stalls only. [Execution measures](results/task1/figures/execution.png) · [Delivery sequence](results/task1/figures/states.png)

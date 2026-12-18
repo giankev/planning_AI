@@ -1,0 +1,8 @@
+(push c76 c75 c74 w b1)
+(right w n)
+(walk c75 c65 n)
+(left n w)
+(walk c65 c64 w)
+(left w s)
+(deliver c64 c74 c84 s b1)
+; cost = 7 (unit cost)

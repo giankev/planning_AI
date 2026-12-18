@@ -1,0 +1,384 @@
+{
+  "initial": {
+    "robot": 90,
+    "facing": "w",
+    "boxes": [
+      83,
+      74
+    ]
+  },
+  "board": {
+    "height": 10,
+    "width": 10,
+    "scenario": 2,
+    "walls": [
+      1,
+      8,
+      19,
+      20,
+      29,
+      49,
+      50,
+      66,
+      81,
+      85,
+      94,
+      99
+    ],
+    "targets": [
+      84
+    ]
+  },
+  "seed": 10203,
+  "stochastic": false,
+  "probabilities": [
+    0,
+    0
+  ],
+  "events": [
+    {
+      "action": "(left w s)",
+      "expected": {
+        "robot": 90,
+        "facing": "s",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 90,
+        "facing": "s",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(left s e)",
+      "expected": {
+        "robot": 90,
+        "facing": "e",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 90,
+        "facing": "e",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(walk c90 c91 e)",
+      "expected": {
+        "robot": 91,
+        "facing": "e",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 91,
+        "facing": "e",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(walk c91 c92 e)",
+      "expected": {
+        "robot": 92,
+        "facing": "e",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 92,
+        "facing": "e",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(left e n)",
+      "expected": {
+        "robot": 92,
+        "facing": "n",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 92,
+        "facing": "n",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(walk c92 c82 n)",
+      "expected": {
+        "robot": 82,
+        "facing": "n",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 82,
+        "facing": "n",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(right n e)",
+      "expected": {
+        "robot": 82,
+        "facing": "e",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 82,
+        "facing": "e",
+        "boxes": [
+          83,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(deliver c82 c83 c84 e b0)",
+      "expected": {
+        "robot": 83,
+        "facing": "e",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 83,
+        "facing": "e",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(left e n)",
+      "expected": {
+        "robot": 83,
+        "facing": "n",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 83,
+        "facing": "n",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(walk c83 c73 n)",
+      "expected": {
+        "robot": 73,
+        "facing": "n",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 73,
+        "facing": "n",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(walk c73 c63 n)",
+      "expected": {
+        "robot": 63,
+        "facing": "n",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 63,
+        "facing": "n",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(right n e)",
+      "expected": {
+        "robot": 63,
+        "facing": "e",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 63,
+        "facing": "e",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(walk c63 c64 e)",
+      "expected": {
+        "robot": 64,
+        "facing": "e",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 64,
+        "facing": "e",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(right e s)",
+      "expected": {
+        "robot": 64,
+        "facing": "s",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "actual": {
+        "robot": 64,
+        "facing": "s",
+        "boxes": [
+          null,
+          74
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(deliver c64 c74 c84 s b1)",
+      "expected": {
+        "robot": 74,
+        "facing": "s",
+        "boxes": [
+          null,
+          null
+        ]
+      },
+      "actual": {
+        "robot": 74,
+        "facing": "s",
+        "boxes": [
+          null,
+          null
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    }
+  ],
+  "plans": [
+    {
+      "config": "b-sat",
+      "status": "solved",
+      "reason": "validated",
+      "runtime_s": 0.3733385090017691,
+      "expanded": 33,
+      "cost": 15,
+      "moves": 6,
+      "pushes": 2,
+      "turns": 7,
+      "seconds_limit": 10,
+      "bytes_limit": 1073741824
+    }
+  ],
+  "metrics": {
+    "success": true,
+    "reason": "goal",
+    "initial_length": 15,
+    "attempts": 15,
+    "movements": 8,
+    "turns": 7,
+    "push_attempts": 2,
+    "failed_pushes": 0,
+    "replans": 0,
+    "planning_s": 0.3733385090017691,
+    "budget": 400,
+    "overhead": 0
+  }
+}

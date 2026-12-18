@@ -1,0 +1,190 @@
+INFO     planner time limit: 10s
+INFO     planner memory limit: 1024 MB
+
+INFO     Running translator.
+INFO     translator stdin: None
+INFO     translator time limit: 9s
+INFO     translator memory limit: 1024 MB
+INFO     translator command line string: /home/kevin/AI/HW_AI/.venv/bin/python -m fast_downward.translate /home/kevin/AI/HW_AI/task1_sokoban/domains/domain_b.pddl /home/kevin/AI/HW_AI/results/task1/instances/g10-s3-b3-03/b.pddl --sas-file output.sas
+Parsing...
+Parsing: [0.000s CPU, 0.007s wall-clock]
+Normalizing task... [0.000s CPU, 0.000s wall-clock]
+Instantiating...
+Generating Datalog program... [0.000s CPU, 0.002s wall-clock]
+Normalizing Datalog program...
+Normalizing Datalog program: [0.000s CPU, 0.002s wall-clock]
+Preparing model... [0.000s CPU, 0.003s wall-clock]
+Generated 46 rules.
+Computing model... [0.050s CPU, 0.051s wall-clock]
+2122 relevant atoms
+3862 auxiliary atoms
+5984 final queue length
+8700 total queue pushes
+Completing instantiation... [0.070s CPU, 0.059s wall-clock]
+Instantiating: [0.120s CPU, 0.120s wall-clock]
+Computing fact groups...
+Finding invariants...
+13 initial candidates
+Finding invariants: [0.000s CPU, 0.005s wall-clock]
+Checking invariant weight... [0.000s CPU, 0.001s wall-clock]
+Instantiating groups... [0.010s CPU, 0.010s wall-clock]
+Collecting mutex groups... [0.000s CPU, 0.000s wall-clock]
+Choosing groups...
+176 uncovered facts
+Choosing groups: [0.000s CPU, 0.002s wall-clock]
+Building translation key... [0.000s CPU, 0.001s wall-clock]
+Computing fact groups: [0.020s CPU, 0.022s wall-clock]
+Building STRIPS to SAS dictionary... [0.000s CPU, 0.001s wall-clock]
+Building dictionary for full mutex groups... [0.000s CPU, 0.002s wall-clock]
+Building mutex information...
+Building mutex information: [0.010s CPU, 0.002s wall-clock]
+Translating task...
+Processing axioms...
+Simplifying axioms... [0.000s CPU, 0.000s wall-clock]
+Translator axioms removed by simplifying: 0
+Processing axioms: [0.000s CPU, 0.004s wall-clock]
+Translating task: [0.070s CPU, 0.074s wall-clock]
+1574 effect conditions simplified
+0 implied preconditions added
+Detecting unreachable propositions...
+0 operators removed
+0 axioms removed
+5 propositions removed
+Detecting unreachable propositions: [0.030s CPU, 0.031s wall-clock]
+Reordering and filtering variables...
+96 of 181 variables necessary.
+88 of 96 mutex groups necessary.
+934 of 934 operators necessary.
+0 of 0 axiom rules necessary.
+Reordering and filtering variables: [0.030s CPU, 0.027s wall-clock]
+Translator variables: 96
+Translator derived variables: 0
+Translator facts: 538
+Translator goal facts: 3
+Translator mutex groups: 88
+Translator total mutex groups size: 440
+Translator operators: 934
+Translator axioms: 0
+Translator task size: 8933
+Translator peak memory: 41124 KB
+Writing output... [0.020s CPU, 0.019s wall-clock]
+Done! [0.320s CPU, 0.313s wall-clock]
+translate exit code: 0
+
+INFO     Running search (release).
+INFO     search stdin: output.sas
+INFO     search time limit: 9s
+INFO     search memory limit: 1024 MB
+INFO     search command line string: /home/kevin/AI/HW_AI/.venv/lib/python3.10/site-packages/up_fast_downward/downward/builds/release/bin/downward --search 'astar(lmcut())' --internal-plan-file sas_plan < output.sas
+[t=0.000000s, 10564 KB] Search code revision: 7ea275526
+[t=0.000000s, 10564 KB] reading input...
+[t=0.007004s, 10952 KB] done reading input!
+[t=0.009006s, 11508 KB] Initializing landmark cut heuristic...
+[t=0.009006s, 11508 KB] Building successor generator... done!
+[t=0.009006s, 11640 KB] peak memory difference for successor generator creation: 132 KB
+[t=0.009006s, 11640 KB] time for successor generation creation: 0.000000s
+[t=0.009006s, 11640 KB] Variables: 96
+[t=0.009006s, 11640 KB] FactPairs: 538
+[t=0.009006s, 11640 KB] Bytes per state: 16
+[t=0.009006s, 11640 KB] Conducting best first search with reopening closed nodes, (real) bound = 2147483647
+[t=0.010007s, 11640 KB] New best heuristic value for lmcut: 17
+[t=0.010007s, 11640 KB] g=0, 1 evaluated, 0 expanded
+[t=0.010007s, 11640 KB] f = 17, 1 evaluated, 0 expanded
+[t=0.011007s, 11640 KB] Initial heuristic value for lmcut: 17
+[t=0.011007s, 11640 KB] pruning method: none
+[t=0.012021s, 11640 KB] New best heuristic value for lmcut: 16
+[t=0.012021s, 11640 KB] g=1, 2 evaluated, 1 expanded
+[t=0.018011s, 11640 KB] New best heuristic value for lmcut: 14
+[t=0.018011s, 11640 KB] g=2, 6 evaluated, 2 expanded
+[t=0.021013s, 11640 KB] f = 18, 9 evaluated, 3 expanded
+[t=0.026016s, 11640 KB] f = 19, 15 evaluated, 7 expanded
+[t=0.039024s, 11640 KB] f = 20, 29 evaluated, 16 expanded
+[t=0.057035s, 11640 KB] New best heuristic value for lmcut: 13
+[t=0.057035s, 11640 KB] g=6, 46 evaluated, 27 expanded
+[t=0.058036s, 11640 KB] New best heuristic value for lmcut: 12
+[t=0.058036s, 11640 KB] g=7, 48 evaluated, 28 expanded
+[t=0.063039s, 11640 KB] New best heuristic value for lmcut: 11
+[t=0.063039s, 11640 KB] g=9, 54 evaluated, 30 expanded
+[t=0.065040s, 11640 KB] New best heuristic value for lmcut: 10
+[t=0.065040s, 11640 KB] g=10, 57 evaluated, 31 expanded
+[t=0.067041s, 11776 KB] New best heuristic value for lmcut: 9
+[t=0.067041s, 11776 KB] g=11, 60 evaluated, 32 expanded
+[t=0.070044s, 11776 KB] f = 21, 65 evaluated, 38 expanded
+[t=0.072044s, 11776 KB] New best heuristic value for lmcut: 8
+[t=0.072044s, 11776 KB] g=13, 67 evaluated, 39 expanded
+[t=0.102062s, 11776 KB] f = 22, 103 evaluated, 64 expanded
+[t=0.134082s, 11776 KB] f = 23, 132 evaluated, 86 expanded
+[t=0.138099s, 11776 KB] New best heuristic value for lmcut: 7
+[t=0.138099s, 11776 KB] g=16, 136 evaluated, 88 expanded
+[t=0.194120s, 11776 KB] f = 24, 191 evaluated, 123 expanded
+[t=0.280178s, 11776 KB] f = 25, 283 evaluated, 189 expanded
+[t=0.283176s, 11776 KB] New best heuristic value for lmcut: 6
+[t=0.283176s, 11776 KB] g=18, 286 evaluated, 192 expanded
+[t=0.338207s, 11776 KB] f = 26, 345 evaluated, 256 expanded
+[t=0.351220s, 11776 KB] New best heuristic value for lmcut: 5
+[t=0.351220s, 11776 KB] g=21, 365 evaluated, 265 expanded
+[t=0.477294s, 11776 KB] f = 27, 501 evaluated, 363 expanded
+[t=0.478297s, 11776 KB] New best heuristic value for lmcut: 4
+[t=0.478297s, 11776 KB] g=23, 503 evaluated, 364 expanded
+[t=0.480309s, 11776 KB] New best heuristic value for lmcut: 3
+[t=0.480309s, 11776 KB] g=24, 506 evaluated, 365 expanded
+[t=0.481307s, 11776 KB] New best heuristic value for lmcut: 2
+[t=0.481307s, 11776 KB] g=25, 507 evaluated, 366 expanded
+[t=0.482302s, 11776 KB] New best heuristic value for lmcut: 1
+[t=0.482302s, 11776 KB] g=26, 511 evaluated, 367 expanded
+[t=0.483299s, 11776 KB] New best heuristic value for lmcut: 0
+[t=0.483299s, 11776 KB] g=27, 514 evaluated, 368 expanded
+[t=0.483299s, 11776 KB] Solution found!
+[t=0.484299s, 11776 KB] Actual search time: 0.473292s
+left e n (1)
+walk c96 c86 n (1)
+left n w (1)
+walk c86 c85 w (1)
+walk c85 c84 w (1)
+push c84 c83 c82 w b2 (1)
+right w n (1)
+walk c83 c73 n (1)
+walk c73 c63 n (1)
+walk c63 c53 n (1)
+walk c53 c43 n (1)
+left n w (1)
+walk c43 c42 w (1)
+right w n (1)
+walk c42 c32 n (1)
+walk c32 c22 n (1)
+walk c22 c12 n (1)
+walk c12 c2 n (1)
+right n e (1)
+walk c2 c3 e (1)
+walk c3 c4 e (1)
+right e s (1)
+push c4 c14 c24 s b1 (1)
+push c14 c24 c34 s b1 (1)
+left s e (1)
+push c24 c25 c26 e b0 (1)
+push c25 c26 c27 e b0 (1)
+[t=0.484299s, 11776 KB] Plan length: 27 step(s).
+[t=0.484299s, 11776 KB] Plan cost: 27
+[t=0.484299s, 11776 KB] Expanded 369 state(s).
+[t=0.484299s, 11776 KB] Reopened 0 state(s).
+[t=0.484299s, 11776 KB] Evaluated 514 state(s).
+[t=0.484299s, 11776 KB] Evaluations: 514
+[t=0.484299s, 11776 KB] Generated 1052 state(s).
+[t=0.484299s, 11776 KB] Dead ends: 0 state(s).
+[t=0.484299s, 11776 KB] Expanded until last jump: 363 state(s).
+[t=0.484299s, 11776 KB] Reopened until last jump: 0 state(s).
+[t=0.484299s, 11776 KB] Evaluated until last jump: 501 state(s).
+[t=0.484299s, 11776 KB] Generated until last jump: 1037 state(s).
+[t=0.484299s, 11776 KB] Number of registered states: 514
+[t=0.484299s, 11776 KB] Int hash set load factor: 514/1024 = 0.501953
+[t=0.484299s, 11776 KB] Int hash set resizes: 10
+[t=0.484299s, 11776 KB] Search time: 0.475293s
+[t=0.484299s, 11776 KB] Total time: 0.484299s
+Solution found.
+Peak memory: 11776 KB
+Remove intermediate file output.sas
+search exit code: 0
+
+INFO     Planner time: 0.92s
+
+validated

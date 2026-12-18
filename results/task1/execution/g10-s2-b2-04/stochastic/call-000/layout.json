@@ -1,0 +1,33 @@
+{
+  "board": {
+    "height": 10,
+    "width": 10,
+    "scenario": 2,
+    "walls": [
+      3,
+      13,
+      22,
+      27,
+      28,
+      33,
+      35,
+      46,
+      66,
+      68,
+      82,
+      99
+    ],
+    "targets": [
+      40
+    ]
+  },
+  "state": {
+    "robot": 93,
+    "facing": "s",
+    "boxes": [
+      61,
+      30
+    ]
+  },
+  "metadata": {}
+}

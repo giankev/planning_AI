@@ -1,0 +1,5 @@
+(walk c54 c44 n)
+(walk c44 c34 n)
+(walk c34 c24 n)
+(left n w)
+(push c24 c23 c22 w b0)

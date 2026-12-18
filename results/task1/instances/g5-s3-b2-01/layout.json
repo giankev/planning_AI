@@ -1,0 +1,49 @@
+{
+  "board": {
+    "height": 5,
+    "width": 5,
+    "scenario": 3,
+    "walls": [
+      4,
+      18,
+      24
+    ],
+    "targets": [
+      2,
+      9
+    ]
+  },
+  "state": {
+    "robot": 9,
+    "facing": "n",
+    "boxes": [
+      1,
+      6
+    ]
+  },
+  "metadata": {
+    "seed": 1,
+    "attempt": 1,
+    "extra": 2,
+    "witness": [
+      "(walk c9 c8 w)",
+      "(walk c8 c7 w)",
+      "(walk c7 c12 s)",
+      "(walk c12 c11 w)",
+      "(walk c11 c10 w)",
+      "(walk c10 c5 n)",
+      "(push c5 c6 c7 e b1)",
+      "(push c6 c7 c8 e b1)",
+      "(walk c7 c6 w)",
+      "(walk c6 c5 w)",
+      "(walk c5 c0 n)",
+      "(push c0 c1 c2 e b0)",
+      "(walk c1 c6 s)",
+      "(walk c6 c7 e)",
+      "(push c7 c8 c9 e b1)",
+      "(walk c8 c7 w)",
+      "(walk c7 c6 w)",
+      "(walk c6 c5 w)"
+    ]
+  }
+}

@@ -19,3 +19,6 @@ references/
 # Temporary files
 *.log
 .DS_Store
+
+# Archived Task 1 planner diagnostics
+!results/task1/**/*.log

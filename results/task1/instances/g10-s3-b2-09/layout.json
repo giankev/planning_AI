@@ -1,0 +1,82 @@
+{
+  "board": {
+    "height": 10,
+    "width": 10,
+    "scenario": 3,
+    "walls": [
+      0,
+      10,
+      17,
+      23,
+      34,
+      43,
+      47,
+      59,
+      64,
+      77,
+      78,
+      86
+    ],
+    "targets": [
+      49,
+      81
+    ]
+  },
+  "state": {
+    "robot": 67,
+    "facing": "w",
+    "boxes": [
+      38,
+      83
+    ]
+  },
+  "metadata": {
+    "seed": 9,
+    "attempt": 1,
+    "extra": 2,
+    "witness": [
+      "(walk c67 c57 n)",
+      "(walk c57 c56 w)",
+      "(walk c56 c46 n)",
+      "(walk c46 c36 n)",
+      "(walk c36 c37 e)",
+      "(push c37 c38 c39 e b0)",
+      "(walk c38 c37 w)",
+      "(walk c37 c36 w)",
+      "(walk c36 c35 w)",
+      "(walk c35 c45 s)",
+      "(walk c45 c55 s)",
+      "(walk c55 c65 s)",
+      "(walk c65 c75 s)",
+      "(walk c75 c74 w)",
+      "(walk c74 c84 s)",
+      "(push c84 c83 c82 w b1)",
+      "(walk c83 c84 e)",
+      "(walk c84 c85 e)",
+      "(walk c85 c75 n)",
+      "(walk c75 c76 e)",
+      "(walk c76 c66 n)",
+      "(walk c66 c67 e)",
+      "(walk c67 c68 e)",
+      "(walk c68 c58 n)",
+      "(walk c58 c48 n)",
+      "(walk c48 c38 n)",
+      "(walk c38 c28 n)",
+      "(walk c28 c29 e)",
+      "(push c29 c39 c49 s b0)",
+      "(walk c39 c38 w)",
+      "(walk c38 c37 w)",
+      "(walk c37 c36 w)",
+      "(walk c36 c35 w)",
+      "(walk c35 c45 s)",
+      "(walk c45 c44 w)",
+      "(walk c44 c54 s)",
+      "(walk c54 c53 w)",
+      "(walk c53 c63 s)",
+      "(walk c63 c73 s)",
+      "(walk c73 c83 s)",
+      "(push c83 c82 c81 w b1)",
+      "(walk c82 c92 s)"
+    ]
+  }
+}

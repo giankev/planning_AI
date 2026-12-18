@@ -1,0 +1,26 @@
+{
+  "board": {
+    "height": 5,
+    "width": 5,
+    "scenario": 3,
+    "walls": [
+      13,
+      24
+    ],
+    "targets": [
+      3,
+      18
+    ]
+  },
+  "state": {
+    "robot": 11,
+    "facing": "e",
+    "boxes": [
+      6,
+      16
+    ]
+  },
+  "metadata": {
+    "source": "Homework p. 14"
+  }
+}

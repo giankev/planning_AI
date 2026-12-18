@@ -1,0 +1,8 @@
+(right w n)
+(push c23 c18 c13 n b0)
+(left n w)
+(left w s)
+(walk c18 c23 s)
+(right s w)
+(push c23 c22 c21 w b1)
+; cost = 7 (unit cost)

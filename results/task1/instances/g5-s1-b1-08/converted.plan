@@ -1,0 +1,6 @@
+(right e s)
+(walk c8 c13 s)
+(left s e)
+(walk c13 c14 e)
+(left e n)
+(push c14 c9 c4 n b0)

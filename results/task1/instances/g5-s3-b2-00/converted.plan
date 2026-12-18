@@ -1,0 +1,8 @@
+(right s w)
+(walk c24 c23 w)
+(push c23 c22 c21 w b1)
+(right w n)
+(right n e)
+(walk c22 c23 e)
+(left e n)
+(push c23 c18 c13 n b0)

@@ -1,0 +1,7 @@
+(walk c11 c21 s)
+(walk c21 c22 e)
+(walk c22 c23 e)
+(walk c23 c24 e)
+(walk c24 c34 s)
+(push c34 c33 c32 w b0)
+; cost = 6 (unit cost)

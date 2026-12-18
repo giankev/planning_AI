@@ -1,0 +1,23 @@
+{
+  "cpu": "model name\t: Intel(R) Core(TM) i7-10510U CPU @ 1.80GHz",
+  "memory": "MemTotal:        7930408 kB",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "packages": {
+    "unified-planning": "1.3.0",
+    "up-fast-downward": "1.0.0",
+    "fast-downward.translate": "26.6.0",
+    "numpy": "2.2.6",
+    "matplotlib": "3.10.9",
+    "pandas": "2.3.3",
+    "pytest": "9.2.0"
+  },
+  "driver": "Fast Downward 26.6\ngit revision [release]: 7ea275526\n",
+  "opt": "--search astar(lmcut())",
+  "sat": "--alias lama-first",
+  "seconds": 10,
+  "bytes_per_process": 1073741824,
+  "workers": 3,
+  "time": "perf_counter wall seconds, driver startup through exit including translation",
+  "generation": "floor(area/8) walls, count+2 inverse pushes, seeds in instances.csv"
+}

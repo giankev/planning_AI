@@ -1,0 +1,147 @@
+{
+  "initial": {
+    "robot": 0,
+    "facing": "w",
+    "boxes": [
+      10
+    ]
+  },
+  "board": {
+    "height": 5,
+    "width": 5,
+    "scenario": 1,
+    "walls": [
+      3,
+      7,
+      9
+    ],
+    "targets": [
+      15
+    ]
+  },
+  "seed": 5104,
+  "stochastic": true,
+  "probabilities": [
+    0.3
+  ],
+  "events": [
+    {
+      "action": "(left w s)",
+      "expected": {
+        "robot": 0,
+        "facing": "s",
+        "boxes": [
+          10
+        ]
+      },
+      "actual": {
+        "robot": 0,
+        "facing": "s",
+        "boxes": [
+          10
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(walk c0 c5 s)",
+      "expected": {
+        "robot": 5,
+        "facing": "s",
+        "boxes": [
+          10
+        ]
+      },
+      "actual": {
+        "robot": 5,
+        "facing": "s",
+        "boxes": [
+          10
+        ]
+      },
+      "call": 0,
+      "mismatch": false
+    },
+    {
+      "action": "(push c5 c10 c15 s b0)",
+      "expected": {
+        "robot": 10,
+        "facing": "s",
+        "boxes": [
+          15
+        ]
+      },
+      "actual": {
+        "robot": 5,
+        "facing": "s",
+        "boxes": [
+          10
+        ]
+      },
+      "call": 0,
+      "mismatch": true
+    },
+    {
+      "action": "(push c5 c10 c15 s b0)",
+      "expected": {
+        "robot": 10,
+        "facing": "s",
+        "boxes": [
+          15
+        ]
+      },
+      "actual": {
+        "robot": 10,
+        "facing": "s",
+        "boxes": [
+          15
+        ]
+      },
+      "call": 1,
+      "mismatch": false
+    }
+  ],
+  "plans": [
+    {
+      "config": "b-sat",
+      "status": "solved",
+      "reason": "validated",
+      "runtime_s": 0.18506176199298352,
+      "expanded": 3,
+      "cost": 3,
+      "moves": 1,
+      "pushes": 1,
+      "turns": 1,
+      "seconds_limit": 10,
+      "bytes_limit": 1073741824
+    },
+    {
+      "config": "b-sat",
+      "status": "solved",
+      "reason": "validated",
+      "runtime_s": 0.16665495801134966,
+      "expanded": 2,
+      "cost": 1,
+      "moves": 0,
+      "pushes": 1,
+      "turns": 0,
+      "seconds_limit": 10,
+      "bytes_limit": 1073741824
+    }
+  ],
+  "metrics": {
+    "success": true,
+    "reason": "goal",
+    "initial_length": 3,
+    "attempts": 4,
+    "movements": 2,
+    "turns": 1,
+    "push_attempts": 2,
+    "failed_pushes": 1,
+    "replans": 1,
+    "planning_s": 0.3517167200043332,
+    "budget": 100,
+    "overhead": 1
+  }
+}

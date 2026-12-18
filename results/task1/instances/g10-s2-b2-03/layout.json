@@ -1,0 +1,74 @@
+{
+  "board": {
+    "height": 10,
+    "width": 10,
+    "scenario": 2,
+    "walls": [
+      1,
+      8,
+      19,
+      20,
+      29,
+      49,
+      50,
+      66,
+      81,
+      85,
+      94,
+      99
+    ],
+    "targets": [
+      84
+    ]
+  },
+  "state": {
+    "robot": 90,
+    "facing": "w",
+    "boxes": [
+      83,
+      74
+    ]
+  },
+  "metadata": {
+    "seed": 3,
+    "attempt": 2,
+    "extra": 2,
+    "witness": [
+      "(walk c90 c91 e)",
+      "(walk c91 c92 e)",
+      "(walk c92 c82 n)",
+      "(walk c82 c72 n)",
+      "(walk c72 c73 e)",
+      "(push c73 c74 c75 e b1)",
+      "(walk c74 c64 n)",
+      "(walk c64 c65 e)",
+      "(walk c65 c55 n)",
+      "(walk c55 c56 e)",
+      "(walk c56 c57 e)",
+      "(walk c57 c67 s)",
+      "(walk c67 c77 s)",
+      "(walk c77 c76 w)",
+      "(push c76 c75 c74 w b1)",
+      "(walk c75 c65 n)",
+      "(walk c65 c64 w)",
+      "(walk c64 c63 w)",
+      "(walk c63 c62 w)",
+      "(walk c62 c72 s)",
+      "(walk c72 c82 s)",
+      "(deliver c82 c83 c84 e b0)",
+      "(walk c83 c73 n)",
+      "(walk c73 c63 n)",
+      "(walk c63 c64 e)",
+      "(deliver c64 c74 c84 s b1)",
+      "(walk c74 c75 e)",
+      "(walk c75 c65 n)",
+      "(walk c65 c55 n)",
+      "(walk c55 c56 e)",
+      "(walk c56 c46 n)",
+      "(walk c46 c36 n)",
+      "(walk c36 c26 n)",
+      "(walk c26 c16 n)",
+      "(walk c16 c6 n)"
+    ]
+  }
+}
